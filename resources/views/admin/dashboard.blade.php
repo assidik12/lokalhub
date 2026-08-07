@@ -1,124 +1,174 @@
 @extends('layouts.app')
 
-@section('title', 'Admin Dashboard - LokalHub')
+@section('title', 'Dashboard Admin - LokalHub')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <!-- Admin Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+<div class="max-w-container-max mx-auto px-gutter py-stack-md space-y-stack-lg">
+    <!-- Header Title -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-surface-variant pb-stack-sm">
         <div>
-            <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Management Dashboard</span>
-            <h1 class="text-3xl font-extrabold text-white tracking-tight">Panel Administrasi LokalHub</h1>
+            <h1 class="font-headline-lg text-2xl sm:text-headline-lg font-bold text-on-surface">Dashboard Overview</h1>
+            <p class="text-body-md text-xs text-on-surface-variant">Ringkasan performa publikasi berita dan direktori UMKM lokal.</p>
         </div>
-
-        <div class="flex items-center space-x-3">
-            <a href="{{ route('admin.articles.index') }}" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 transition-all shadow-lg shadow-indigo-600/30">
-                Kelola Berita
+        <div class="flex items-center gap-3">
+            <a href="{{ route('admin.articles.index') }}" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-bold hover:bg-primary-container transition-colors shadow-sm flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px]">article</span> Kelola Berita
             </a>
-            <a href="{{ route('admin.umkms.index') }}" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-all shadow-lg shadow-emerald-400/30">
-                Kelola UMKM
+            <a href="{{ route('admin.umkms.index') }}" class="px-4 py-2 rounded-lg bg-secondary text-on-secondary text-xs font-bold hover:bg-on-secondary-fixed-variant transition-colors shadow-sm flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px]">storefront</span> Kelola UMKM
             </a>
         </div>
     </div>
 
-    <!-- Metrics Cards Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-        <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 space-y-2">
-            <span class="text-xs font-semibold text-slate-400">Total Berita Terbit</span>
-            <p class="text-3xl font-black text-white">{{ number_format($totalArticles) }}</p>
-            <span class="text-[11px] text-indigo-400 font-medium">Artikel Terdaftar</span>
+    <!-- Stat Metrics -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Total Berita -->
+        <div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group border border-surface-variant/50">
+            <div class="absolute -right-4 -top-4 w-24 h-24 bg-primary-fixed rounded-full blur-2xl opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+            <div class="flex items-start justify-between relative z-10">
+                <div>
+                    <p class="text-label-sm text-xs text-on-surface-variant uppercase tracking-wider mb-1 font-semibold">Total Berita</p>
+                    <h3 class="font-headline-xl text-3xl font-bold text-on-surface">{{ number_format($totalArticles) }}</h3>
+                    <p class="text-label-sm text-xs text-umkm-growth mt-2 flex items-center gap-1 font-semibold">
+                        <span class="material-symbols-outlined text-[14px]">arrow_upward</span> Aktif Terpublikasi
+                    </p>
+                </div>
+                <div class="w-12 h-12 rounded-full bg-primary-fixed-dim flex items-center justify-center text-on-primary-fixed">
+                    <span class="material-symbols-outlined text-[24px]">article</span>
+                </div>
+            </div>
         </div>
 
-        <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 space-y-2">
-            <span class="text-xs font-semibold text-slate-400">Total Direktori UMKM</span>
-            <p class="text-3xl font-black text-white">{{ number_format($totalUmkms) }}</p>
-            <span class="text-[11px] text-emerald-400 font-medium">{{ number_format($verifiedUmkmsCount) }} Terverifikasi</span>
+        <!-- Card 2: UMKM Aktif -->
+        <div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group border border-surface-variant/50">
+            <div class="absolute -right-4 -top-4 w-24 h-24 bg-tertiary-fixed rounded-full blur-2xl opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+            <div class="flex items-start justify-between relative z-10">
+                <div>
+                    <p class="text-label-sm text-xs text-on-surface-variant uppercase tracking-wider mb-1 font-semibold">UMKM Aktif</p>
+                    <h3 class="font-headline-xl text-3xl font-bold text-on-surface">{{ number_format($totalUmkms) }}</h3>
+                    <p class="text-label-sm text-xs text-umkm-growth mt-2 flex items-center gap-1 font-semibold">
+                        <span class="material-symbols-outlined text-[14px]">verified</span> {{ number_format($verifiedUmkms) }} Terverifikasi
+                    </p>
+                </div>
+                <div class="w-12 h-12 rounded-full bg-tertiary-fixed-dim flex items-center justify-center text-on-tertiary-fixed-variant">
+                    <span class="material-symbols-outlined text-[24px]">storefront</span>
+                </div>
+            </div>
         </div>
 
-        <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 space-y-2">
-            <span class="text-xs font-semibold text-slate-400">Total Pembaca Artikel</span>
-            <p class="text-3xl font-black text-white">{{ number_format($totalViews) }}</p>
-            <span class="text-[11px] text-amber-400 font-medium">Total Dilihat</span>
+        <!-- Card 3: Total Views -->
+        <div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group border border-surface-variant/50">
+            <div class="absolute -right-4 -top-4 w-24 h-24 bg-secondary-fixed rounded-full blur-2xl opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+            <div class="flex items-start justify-between relative z-10">
+                <div>
+                    <p class="text-label-sm text-xs text-on-surface-variant uppercase tracking-wider mb-1 font-semibold">Total Pembaca</p>
+                    <h3 class="font-headline-xl text-3xl font-bold text-on-surface">{{ number_format($totalViews) }}</h3>
+                    <p class="text-label-sm text-xs text-on-surface-variant mt-2 flex items-center gap-1 font-semibold">
+                        <span class="material-symbols-outlined text-[14px]">visibility</span> Tayangan Berita
+                    </p>
+                </div>
+                <div class="w-12 h-12 rounded-full bg-secondary-fixed-dim flex items-center justify-center text-on-secondary-fixed">
+                    <span class="material-symbols-outlined text-[24px]">visibility</span>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 space-y-2">
-            <span class="text-xs font-semibold text-slate-400">Arsitektur Logic</span>
-            <p class="text-3xl font-black text-emerald-400">100%</p>
-            <span class="text-[11px] text-slate-400 font-medium">Service & Request Pattern</span>
-        </div>
+    <!-- Recent Data Tables -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Recent Articles -->
+        <section class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-variant/50 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="font-headline-md text-base font-bold text-on-surface">Berita Terbaru</h2>
+                    <p class="text-xs text-on-surface-variant">Publikasi berita regional terkini.</p>
+                </div>
+                <a href="{{ route('admin.articles.index') }}" class="text-xs font-bold text-primary hover:underline">Kelola Semua &rarr;</a>
+            </div>
+
+            <div class="divide-y divide-surface-variant/50">
+                @foreach($recentArticles as $art)
+                    <div class="py-3 flex items-center justify-between gap-4">
+                        <div class="min-w-0">
+                            <h4 class="text-xs font-bold text-on-surface truncate">{{ $art->title }}</h4>
+                            <span class="text-[10px] text-on-surface-variant">{{ $art->category->name }} &bull; {{ $art->created_at->format('d M Y') }}</span>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-secondary-fixed text-on-secondary-fixed-variant shrink-0">
+                            Published
+                        </span>
+                    </div>
+                @endforeach
+            </div>
+        </section>
+
+        <!-- Recent UMKMs -->
+        <section class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-variant/50 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="font-headline-md text-base font-bold text-on-surface">UMKM Terbaru</h2>
+                    <p class="text-xs text-on-surface-variant">Pendaftaran pelaku usaha baru.</p>
+                </div>
+                <a href="{{ route('admin.umkms.index') }}" class="text-xs font-bold text-primary hover:underline">Kelola Semua &rarr;</a>
+            </div>
+
+            <div class="divide-y divide-surface-variant/50">
+                @foreach($recentUmkms as $u)
+                    <div class="py-3 flex items-center justify-between gap-4">
+                        <div class="min-w-0">
+                            <h4 class="text-xs font-bold text-on-surface truncate">{{ $u->business_name }}</h4>
+                            <span class="text-[10px] text-on-surface-variant">{{ $u->owner_name }} &bull; {{ $u->category->name }}</span>
+                        </div>
+                        @if($u->is_verified)
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-verified-badge text-on-surface shrink-0">
+                                Verified
+                            </span>
+                        @else
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-surface-container text-on-surface-variant shrink-0">
+                                Unverified
+                            </span>
+                        @endif
+                    </div>
+                @endforeach
+            </div>
+        </section>
     </div>
 
-    <!-- Overview Tables -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- Recent Articles Table -->
-        <div class="bg-slate-900 rounded-2xl border border-slate-800 p-6 space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-lg font-bold text-white">Berita Terkini</h3>
-                <a href="{{ route('admin.articles.index') }}" class="text-xs font-bold text-indigo-400 hover:text-indigo-300">Semua Berita &rarr;</a>
-            </div>
-
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs text-slate-300">
-                    <thead class="text-[11px] font-bold text-slate-400 uppercase bg-slate-950/60 border-b border-slate-800">
-                        <tr>
-                            <th class="p-3">Judul Berita</th>
-                            <th class="p-3">Kategori</th>
-                            <th class="p-3">Unggulan</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-800/60">
-                        @foreach($recentArticles as $art)
-                            <tr>
-                                <td class="p-3 font-semibold text-white truncate max-w-xs">{{ $art->title }}</td>
-                                <td class="p-3"><span class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400">{{ $art->category->name }}</span></td>
-                                <td class="p-3">
-                                    @if($art->is_featured)
-                                        <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">Ya</span>
-                                    @else
-                                        <span class="text-slate-500">Tidak</span>
-                                    @endif
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+    <!-- Analytics & Admin Profile Widgets -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Visitor Stats Chart Widget -->
+        <div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-surface-variant/50 h-64 flex flex-col justify-between">
+            <h3 class="font-headline-md text-base font-bold text-on-surface mb-2">Statistik Pengunjung</h3>
+            <div class="flex-1 w-full bg-surface-container-low rounded-lg flex items-center justify-center relative overflow-hidden group p-4 border border-surface-variant/40">
+                <svg class="w-full h-full text-surface-variant absolute inset-0" preserveAspectRatio="none" viewBox="0 0 100 100">
+                    <path class="opacity-20 text-primary" d="M0 100 L 20 80 L 40 90 L 60 40 L 80 60 L 100 20 L 100 100 Z" fill="currentColor"></path>
+                    <path class="transition-all duration-300" d="M0 100 L 20 80 L 40 90 L 60 40 L 80 60 L 100 20" fill="none" stroke="#00355f" stroke-width="2.5"></path>
+                </svg>
+                <div class="absolute bottom-3 left-3 bg-surface-container-lowest/90 backdrop-blur px-3 py-1 rounded-md text-xs font-bold shadow-sm border border-surface-variant text-umkm-growth flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">trending_up</span> +15% dari minggu lalu
+                </div>
             </div>
         </div>
 
-        <!-- Recent UMKMs Table -->
-        <div class="bg-slate-900 rounded-2xl border border-slate-800 p-6 space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-lg font-bold text-white">UMKM Terkini</h3>
-                <a href="{{ route('admin.umkms.index') }}" class="text-xs font-bold text-emerald-400 hover:text-emerald-300">Semua UMKM &rarr;</a>
+        <!-- Active Admin Profile Widget -->
+        <div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-surface-variant/50 h-64 flex flex-col justify-between relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-surface-variant/40 pb-3">
+                <h3 class="font-headline-md text-base font-bold text-on-surface">Profil Admin Aktif</h3>
+                <span class="px-2.5 py-1 bg-secondary/10 text-secondary rounded-full text-[11px] font-bold">Role: Admin</span>
             </div>
-
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs text-slate-300">
-                    <thead class="text-[11px] font-bold text-slate-400 uppercase bg-slate-950/60 border-b border-slate-800">
-                        <tr>
-                            <th class="p-3">Nama Bisnis</th>
-                            <th class="p-3">Pemilik</th>
-                            <th class="p-3">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-800/60">
-                        @foreach($recentUmkms as $u)
-                            <tr>
-                                <td class="p-3 font-semibold text-white truncate max-w-xs">{{ $u->business_name }}</td>
-                                <td class="p-3">{{ $u->owner_name }}</td>
-                                <td class="p-3">
-                                    @if($u->is_verified)
-                                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Verified</span>
-                                    @else
-                                        <span class="text-slate-500">Regular</span>
-                                    @endif
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+            <div class="flex items-center gap-4 py-2">
+                <div class="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold text-xl shadow-md border-2 border-surface-container-lowest">
+                    {{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 2)) }}
+                </div>
+                <div>
+                    <h4 class="font-headline-md text-base font-bold text-on-surface">{{ auth()->user()->name ?? 'Admin Lokal' }}</h4>
+                    <p class="text-xs text-on-surface-variant">{{ auth()->user()->email ?? 'admin@lokalhub.id' }}</p>
+                </div>
+            </div>
+            <div class="pt-3 border-t border-surface-variant/40 flex items-center justify-between text-xs text-on-surface-variant">
+                <span>Terakhir login: Hari ini</span>
+                <span class="font-semibold text-primary">Sistem v2.4.1</span>
             </div>
         </div>
-    </div>
+    </section>
 </div>
 @endsection
