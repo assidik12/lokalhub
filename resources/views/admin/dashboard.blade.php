@@ -47,7 +47,7 @@
                     <p class="text-label-sm text-xs text-on-surface-variant uppercase tracking-wider mb-1 font-semibold">UMKM Aktif</p>
                     <h3 class="font-headline-xl text-3xl font-bold text-on-surface">{{ number_format($totalUmkms) }}</h3>
                     <p class="text-label-sm text-xs text-umkm-growth mt-2 flex items-center gap-1 font-semibold">
-                        <span class="material-symbols-outlined text-[14px]">verified</span> {{ number_format($verifiedUmkms) }} Terverifikasi
+                        <span class="material-symbols-outlined text-[14px]">verified</span> {{ number_format($verifiedUmkmsCount ?? $verifiedUmkms ?? 0) }} Terverifikasi
                     </p>
                 </div>
                 <div class="w-12 h-12 rounded-full bg-tertiary-fixed-dim flex items-center justify-center text-on-tertiary-fixed-variant">

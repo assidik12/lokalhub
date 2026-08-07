@@ -28,6 +28,7 @@ class AdminDashboardController extends Controller
         $totalUmkms = Umkm::count();
         $totalViews = Article::sum('view_count');
         $verifiedUmkmsCount = Umkm::where('is_verified', true)->count();
+        $verifiedUmkms = $verifiedUmkmsCount;
 
         $recentArticles = $this->articleService->getAllPaginated(5);
         $recentUmkms = $this->umkmService->getAllWithFilter(null, null, 5);
@@ -36,6 +37,7 @@ class AdminDashboardController extends Controller
             'totalArticles',
             'totalUmkms',
             'totalViews',
+            'verifiedUmkms',
             'verifiedUmkmsCount',
             'recentArticles',
             'recentUmkms'
