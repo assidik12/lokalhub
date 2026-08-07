@@ -18,10 +18,10 @@
         ::-webkit-scrollbar { display: none; }
     </style>
 </head>
-<body class="bg-background font-sans text-body-md text-on-background min-h-screen flex flex-col antialiased">
+<body class="bg-background font-sans text-body-md text-on-surface min-h-screen flex flex-col antialiased">
 
     <!-- Header Navigation -->
-    <header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-surface-variant/50">
+    <header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-surface-variant">
         <div class="h-16 max-w-container-max mx-auto px-gutter flex items-center justify-between">
             <!-- Brand Logo -->
             <div class="flex items-center gap-3">

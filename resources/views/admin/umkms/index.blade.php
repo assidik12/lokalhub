@@ -3,29 +3,29 @@
 @section('title', 'Kelola UMKM - Admin Panel')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" x-data="{ openCreateModal: false }">
+<div class="max-w-container-max mx-auto px-gutter py-stack-md space-y-stack-lg" x-data="{ openCreateModal: false }">
     @if(session('success'))
-        <div class="mb-6 p-4 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-sm font-semibold flex items-center justify-between">
+        <div class="p-4 rounded-xl bg-secondary-fixed text-on-secondary-fixed-variant text-xs font-bold flex items-center justify-between border border-secondary-fixed-dim shadow-sm">
             <span>{{ session('success') }}</span>
         </div>
     @endif
 
-    <div class="flex items-center justify-between mb-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-surface-variant pb-stack-sm">
         <div>
-            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Direktori Bisnis</span>
-            <h1 class="text-3xl font-extrabold text-white tracking-tight">Manajemen Profil UMKM</h1>
+            <span class="text-xs font-bold text-umkm-growth uppercase tracking-widest">Direktori Bisnis</span>
+            <h1 class="font-headline-lg text-2xl sm:text-headline-lg font-bold text-on-surface">Kelola Profil UMKM</h1>
         </div>
 
-        <button @click="openCreateModal = true" class="px-5 py-2.5 rounded-xl text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 shadow-lg shadow-emerald-400/30 transition-all">
-            + Tambah UMKM Baru
+        <button @click="openCreateModal = true" class="px-5 py-2.5 rounded-lg text-xs font-bold text-on-secondary bg-umkm-growth hover:bg-umkm-growth/90 shadow-sm transition-all flex items-center gap-1.5 self-start sm:self-auto">
+            <span class="material-symbols-outlined text-[16px]">add</span> Tambah UMKM Baru
         </button>
     </div>
 
-    <!-- Table -->
-    <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
+    <!-- Table Container -->
+    <div class="bg-surface-container-lowest rounded-xl border border-surface-variant/60 overflow-hidden shadow-sm">
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm text-slate-300">
-                <thead class="text-xs font-bold text-slate-400 uppercase bg-slate-950/80 border-b border-slate-800">
+            <table class="w-full text-left text-xs text-on-surface">
+                <thead class="text-[11px] font-bold text-on-surface-variant uppercase bg-surface-container-low border-b border-surface-variant">
                     <tr>
                         <th class="p-4">Banner</th>
                         <th class="p-4">Nama Bisnis</th>
@@ -36,29 +36,33 @@
                         <th class="p-4 text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-800/80">
+                <tbody class="divide-y divide-surface-variant/40">
                     @foreach($umkms as $umkm)
-                        <tr class="hover:bg-slate-800/40 transition-colors">
+                        <tr class="hover:bg-surface-container-low/50 transition-colors">
                             <td class="p-4">
                                 <img src="{{ $umkm->banner_path ? (str_starts_with($umkm->banner_path, 'http') ? $umkm->banner_path : asset('storage/' . $umkm->banner_path)) : 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=150&q=80' }}" 
-                                     alt="" class="w-12 h-12 rounded-lg object-cover bg-slate-800">
+                                     alt="" class="w-12 h-12 rounded-lg object-cover bg-surface-container">
                             </td>
-                            <td class="p-4 font-bold text-white max-w-xs truncate">{{ $umkm->business_name }}</td>
-                            <td class="p-4 font-semibold text-xs">{{ $umkm->owner_name }}</td>
-                            <td class="p-4"><span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-500/10 text-emerald-400">{{ $umkm->category->name }}</span></td>
-                            <td class="p-4 font-mono text-xs">{{ $umkm->whatsapp_number }}</td>
+                            <td class="p-4 font-bold text-on-surface max-w-xs truncate">{{ $umkm->business_name }}</td>
+                            <td class="p-4 font-semibold text-xs text-on-surface-variant">{{ $umkm->owner_name }}</td>
+                            <td class="p-4">
+                                <span class="px-2.5 py-1 rounded text-[10px] font-bold bg-surface-container text-on-surface-variant uppercase">
+                                    {{ $umkm->category->name }}
+                                </span>
+                            </td>
+                            <td class="p-4 font-mono text-xs text-on-surface-variant">{{ $umkm->whatsapp_number }}</td>
                             <td class="p-4">
                                 @if($umkm->is_verified)
-                                    <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-500/20 text-emerald-300">Verified</span>
+                                    <span class="px-2.5 py-1 rounded text-[10px] font-bold bg-verified-badge text-on-surface">Verified</span>
                                 @else
-                                    <span class="text-slate-500 text-xs">Regular</span>
+                                    <span class="text-on-surface-variant text-[10px]">Regular</span>
                                 @endif
                             </td>
                             <td class="p-4 text-right space-x-2">
                                 <form action="{{ route('admin.umkms.destroy', $umkm->id) }}" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus UMKM ini?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="text-xs text-rose-400 hover:text-rose-300 font-semibold">Hapus</button>
+                                    <button type="submit" class="text-xs text-error hover:underline font-bold">Hapus</button>
                                 </form>
                             </td>
                         </tr>
@@ -67,65 +71,65 @@
             </table>
         </div>
 
-        <div class="p-4 border-t border-slate-800">
+        <div class="p-4 border-t border-surface-variant/50">
             {{ $umkms->links() }}
         </div>
     </div>
 
     <!-- Create Modal -->
-    <div x-show="openCreateModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" x-cloak>
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full p-6 space-y-6 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-                <h3 class="text-lg font-bold text-white">Tambah Profil UMKM Baru</h3>
-                <button @click="openCreateModal = false" class="text-slate-400 hover:text-white">&times;</button>
+    <div x-show="openCreateModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" x-cloak>
+        <div class="bg-surface-container-lowest border border-surface-variant rounded-xl max-w-2xl w-full p-6 space-y-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-surface-variant pb-4">
+                <h3 class="font-headline-md text-base font-bold text-on-surface">Tambah Profil UMKM Baru</h3>
+                <button @click="openCreateModal = false" class="text-on-surface-variant hover:text-on-surface text-xl font-bold">&times;</button>
             </div>
 
             <form action="{{ route('admin.umkms.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
                 @csrf
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-400 mb-1">Nama Bisnis</label>
-                        <input type="text" name="business_name" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-emerald-500 focus:outline-none">
+                        <label class="block text-xs font-bold text-on-surface-variant mb-1">Nama Bisnis</label>
+                        <input type="text" name="business_name" required class="w-full px-4 py-2.5 rounded-lg bg-surface-container border border-surface-variant text-on-surface text-xs focus:outline-none focus:ring-1 focus:ring-primary">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-400 mb-1">Nama Pemilik</label>
-                        <input type="text" name="owner_name" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-emerald-500 focus:outline-none">
+                        <label class="block text-xs font-bold text-on-surface-variant mb-1">Nama Pemilik</label>
+                        <input type="text" name="owner_name" required class="w-full px-4 py-2.5 rounded-lg bg-surface-container border border-surface-variant text-on-surface text-xs focus:outline-none focus:ring-1 focus:ring-primary">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-400 mb-1">Kategori UMKM</label>
-                        <select name="category_id" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 text-sm focus:border-emerald-500">
+                        <label class="block text-xs font-bold text-on-surface-variant mb-1">Kategori UMKM</label>
+                        <select name="category_id" required class="w-full px-4 py-2.5 rounded-lg bg-surface-container border border-surface-variant text-on-surface text-xs focus:outline-none">
                             @foreach($categories as $cat)
                                 <option value="{{ $cat->id }}">{{ $cat->name }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-400 mb-1">Nomor WhatsApp (Contoh: 628123456789)</label>
-                        <input type="text" name="whatsapp_number" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-emerald-500 focus:outline-none">
+                        <label class="block text-xs font-bold text-on-surface-variant mb-1">Nomor WhatsApp (Contoh: 628123456789)</label>
+                        <input type="text" name="whatsapp_number" required class="w-full px-4 py-2.5 rounded-lg bg-surface-container border border-surface-variant text-on-surface text-xs focus:outline-none focus:ring-1 focus:ring-primary">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">Alamat Lengkap</label>
-                    <input type="text" name="address" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-emerald-500 focus:outline-none">
+                    <label class="block text-xs font-bold text-on-surface-variant mb-1">Alamat Lengkap</label>
+                    <input type="text" name="address" required class="w-full px-4 py-2.5 rounded-lg bg-surface-container border border-surface-variant text-on-surface text-xs focus:outline-none focus:ring-1 focus:ring-primary">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">Deskripsi Produk & Usaha</label>
-                    <textarea name="description" rows="4" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-emerald-500 focus:outline-none"></textarea>
+                    <label class="block text-xs font-bold text-on-surface-variant mb-1">Deskripsi Produk & Usaha</label>
+                    <textarea name="description" rows="4" required class="w-full px-4 py-2.5 rounded-lg bg-surface-container border border-surface-variant text-on-surface text-xs focus:outline-none focus:ring-1 focus:ring-primary"></textarea>
                 </div>
 
                 <div class="flex items-center space-x-2">
-                    <input type="checkbox" name="is_verified" value="1" id="is_verified_umkm" class="rounded bg-slate-950 border-slate-800 text-emerald-500 focus:ring-emerald-500">
-                    <label for="is_verified_umkm" class="text-xs text-slate-300 font-semibold">Tandai Sebagai UMKM Terverifikasi (Badge Verified)</label>
+                    <input type="checkbox" name="is_verified" value="1" id="is_verified_umkm" class="rounded text-umkm-growth focus:ring-umkm-growth">
+                    <label for="is_verified_umkm" class="text-xs text-on-surface font-semibold">Tandai Sebagai UMKM Terverifikasi (Badge Verified)</label>
                 </div>
 
-                <div class="pt-4 border-t border-slate-800 flex justify-end space-x-3">
-                    <button type="button" @click="openCreateModal = false" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Batal</button>
-                    <button type="submit" class="px-6 py-2.5 rounded-xl text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300">Simpan Profil</button>
+                <div class="pt-4 border-t border-surface-variant flex justify-end space-x-3">
+                    <button type="button" @click="openCreateModal = false" class="px-4 py-2 rounded-lg text-xs font-bold text-on-surface-variant hover:bg-surface-container">Batal</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-lg text-xs font-bold text-on-secondary bg-umkm-growth hover:bg-umkm-growth/90">Simpan Profil</button>
                 </div>
             </form>
         </div>
